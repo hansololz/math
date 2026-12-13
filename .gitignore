@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+# Lean build outputs and downloaded Mathlib (recreate with `lake exe cache get`)
+.lake/
+playground/.attempts/
+# campaign run logs and stop flags (report.md, state.json and proofs are kept)
+campaigns/*/log.txt
+campaigns/*/STOP
+# local Claude Code settings
+.claude/settings.local.json

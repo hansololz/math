@@ -1,0 +1,18 @@
+FROM hf.co/mradermacher/Goedel-Prover-V2-8B-GGUF:Q8_0
+
+# Plain Qwen3-style chat template: the model writes its own <think>...</think>,
+# so the full output (reasoning + final Lean proof) lands in `content`.
+TEMPLATE """{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}
+{{- range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+"""
+
+PARAMETER num_ctx 32768
+PARAMETER num_predict 24000
+PARAMETER temperature 0.6
+PARAMETER top_p 0.95
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"

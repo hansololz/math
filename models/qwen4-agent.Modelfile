@@ -1,0 +1,4 @@
+FROM qwen4:35b-a3b-q4_K_M
+
+# Bigger context for agent sessions (tool calls + Lean error messages pile up fast).
+PARAMETER num_ctx 65536

@@ -1,0 +1,79 @@
+{
+ "round": 2,
+ "lemmas": {
+  "r1_mem_primeFactors_mod4_eq2": {
+   "statement": "theorem r1_mem_primeFactors_mod4_eq2 (m : ℕ) (h : m % 4 = 2) : 2 ∈ m.primeFactors := by\n  sorry",
+   "why": "shows that if `m ≡ 2 (mod 4)` then `2` is a prime factor of `m`",
+   "round": 1,
+   "status": "failed"
+  },
+  "r1_not_divisible_by_four_mod4_eq2": {
+   "statement": "theorem r1_not_divisible_by_four_mod4_eq2 (m : ℕ) (h : m % 4 = 2) : ¬ 4 ∣ m := by\n  sorry",
+   "why": "any number congruent to `2` modulo `4` is not divisible by `4`",
+   "round": 1,
+   "status": "proven",
+   "proof": "theorem r1_not_divisible_by_four_mod4_eq2 (m : ℕ) (h : m % 4 = 2) : ¬ 4 ∣ m := by\n  have h_main : ¬ 4 ∣ m := by\n    intro h_div\n    -- Assume for contradiction that 4 divides m\n    have h₁ : m % 4 = 0 := by\n      -- If 4 divides m, then m % 4 = 0\n      omega\n    -- But we are given that m % 4 = 2, which is a contradiction\n    omega\n  exact h_main"
+  },
+  "r1_not_powerful_mod4_eq2": {
+   "statement": "theorem r1_not_powerful_mod4_eq2 (m : ℕ) (h : m % 4 = 2) : ¬ Powerful m := by\n  sorry",
+   "why": "a number with prime factor `2` that is not divisible by `4` cannot be powerful",
+   "round": 1,
+   "status": "failed"
+  },
+  "r1_mod4_eq2_in_consecutive": {
+   "statement": "theorem r1_mod4_eq2_in_consecutive (n : ℕ) :\n    n % 4 = 2 ∨ (n + 1) % 4 = 2 ∨ (n + 2) % 4 = 2 ∨ (n + 3) % 4 = 2 := by\n  sorry",
+   "why": "among four consecutive numbers one is congruent to `2` modulo `4`",
+   "round": 1,
+   "status": "proven",
+   "proof": "theorem r1_mod4_eq2_in_consecutive (n : ℕ) :\n    n % 4 = 2 ∨ (n + 1) % 4 = 2 ∨ (n + 2) % 4 = 2 ∨ (n + 3) % 4 = 2 := by\n  have h_main : n % 4 = 2 ∨ (n + 1) % 4 = 2 ∨ (n + 2) % 4 = 2 ∨ (n + 3) % 4 = 2 := by\n    have h₁ : n % 4 = 0 ∨ n % 4 = 1 ∨ n % 4 = 2 ∨ n % 4 = 3 := by\n      omega\n    rcases h₁ with (h₁ | h₁ | h₁ | h₁)\n    · -- Case: n % 4 = 0\n      have h₂ : (n + 2) % 4 = 2 := by\n        omega\n      exact Or.inr (Or.inr (Or.inl h₂))\n    · -- Case: n % 4 = 1\n      have h₂ : (n + 1) % 4 = 2 := by\n        omega\n      exact Or.inr (Or.inl h₂)\n    · -- Case: n % 4 = 2\n      exact Or.inl h₁\n    · -- Case: n % 4 = 3\n      have h₂ : (n + 3) % 4 = 2 := by\n        omega\n      exact Or.inr (Or.inr (Or.inr h₂))\n  exact h_main"
+  },
+  "r1_not_powerful_two": {
+   "statement": "theorem r1_not_powerful_two : ¬ Powerful 2 := by\n  sorry",
+   "why": "`2` is not powerful (verified by computation)",
+   "round": 1,
+   "status": "failed"
+  },
+  "r1_not_powerful_six": {
+   "statement": "theorem r1_not_powerful_six : ¬ Powerful 6 := by\n  sorry",
+   "why": "`6` is not powerful (verified by computation)",
+   "round": 1,
+   "status": "failed"
+  },
+  "r2_2_dvd_mod4_eq2": {
+   "statement": "theorem r2_2_dvd_mod4_eq2 (m : ℕ) (h : m % 4 = 2) : 2 ∣ m := by\n  sorry",
+   "why": "2 divides any number congruent to 2 mod 4",
+   "round": 2,
+   "status": "proven",
+   "proof": "theorem r2_2_dvd_mod4_eq2 (m : ℕ) (h : m % 4 = 2) : 2 ∣ m := by\n  have h_main : 2 ∣ m := by\n    have h₁ : m % 4 = 2 := h\n    have h₂ : m % 2 = 0 := by\n      have h₃ := h₁\n      have h₄ : m % 4 = 2 := h₁\n      omega\n    -- Since m % 2 = 0, 2 divides m\n    omega\n  exact h_main"
+  },
+  "r2_powerful_eight": {
+   "statement": "theorem r2_powerful_eight : Powerful 8 := by\n  sorry",
+   "why": "8 is a powerful number",
+   "round": 2,
+   "status": "failed"
+  },
+  "r2_powerful_nine": {
+   "statement": "theorem r2_powerful_nine : Powerful 9 := by\n  sorry",
+   "why": "9 is a powerful number",
+   "round": 2,
+   "status": "failed"
+  }
+ },
+ "main": {
+  "status": "proven",
+  "attempts": 8
+ },
+ "seconds": 5497.856110572815,
+ "rounds": [
+  {
+   "round": 1,
+   "proposed": 6,
+   "proven": 2
+  },
+  {
+   "round": 2,
+   "proposed": 3,
+   "proven": 1
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+[submodule "formal-conjectures"]
+	path = formal-conjectures
+	url = https://github.com/google-deepmind/formal-conjectures.git
+[submodule "repl"]
+	path = repl
+	url = https://github.com/leanprover-community/repl.git

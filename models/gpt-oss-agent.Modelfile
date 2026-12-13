@@ -1,0 +1,4 @@
+FROM gpt-oss:20b
+
+# Bigger context for agent sessions; still fits mostly in 16 GB VRAM.
+PARAMETER num_ctx 32768
