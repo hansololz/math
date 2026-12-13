@@ -38,6 +38,18 @@ If the user's chosen problem looks out of reach (heavy analysis, missing definit
 and propose a tractable variant of THAT problem, not a different problem. Be honest: a full open problem will almost certainly not fall; the realistic outcome is verified special
 cases and partial results.
 
+## 1b. Check prior work (before writing the brief)
+
+Others may already have reductions, partial results or a full proof. Spend a few cheap calls:
+- lefttosolve problems: `curl -s https://lefttosolve.com/api/problems/<id>`; read `solution` and `steps`
+  (reductions, which are solved, PR links).
+- Open and merged PRs: `gh search prs --repo lefttosolve2/open-math-agents <id> --json number,title,author,state,url`.
+  For a promising one, `gh pr view <n> --repo ... --json body` and skim the proof's lemma outline only
+  (`grep -nE "^(theorem|lemma|def)"` on the downloaded diff; keep downloads in the job tmp dir).
+- erdosproblems.com/<n> or the OEIS entry for status changes.
+Put useful ideas (with credit and link) in brief.md. If a full proof is already posted, tell the user
+before launching anything.
+
 ## 2. Package it: `campaigns/<slug>/`
 
 **problem.lean** - must compile in `playground/` (latest Mathlib):
@@ -53,6 +65,21 @@ cases and partial results.
 **brief.md** - what the local planner reads every round. Include: informal statement; status and known
 results (with sources); proof ideas; 5-10 concrete suggested stepping-stone lemmas; useful Mathlib names;
 Lean pitfalls (e.g. "avoid ℕ division and subtraction, multiply out"). Keep it under ~80 lines.
+
+Write suggested lemmas in forms automation closes (the planner prompt also says this):
+- `omega` cannot see `|x|`. Suggest linear disjunctions (`t < i+j ∨ t < i-j ∨ t < j-i ∨ t < -i-j`
+  instead of `t < |i|+|j|`), then a short bridge to the |.| form. The sweep also tries
+  `simp only [abs_eq_max_neg] at * <;> omega`, which handles most |.| side goals.
+- Induction lemmas stated for all positions at once; local rules as finite Bool tables (`decide`).
+- Never suggest concrete values of slow recursive definitions (they don't help and waste rounds).
+
+**seed.lean** (optional) - complete theorems from outside the campaign, verified by Lean at launch and
+then part of the library (`by seed` in the report). Use it for:
+- certificate lemmas a script generates: Python simulates or searches, writes the data as definitions
+  in problem.lean (keep them before the main theorem) and table facts proved by `decide +kernel`
+  (`native_decide` stays banned). The local models then only prove the short "checker is sound" lemmas.
+- results ported from public work found in 1b, with a `-- from <PR link>` comment.
+Do not put Claude-written proofs of the campaign's own stepping stones here unless the user asks.
 
 Check it compiles (a `declaration uses 'sorry'` warning is expected, errors are not):
 ```powershell

@@ -61,3 +61,11 @@ Induction on t (strong statement for all i j at once: `induction t generalizing 
 - x-axis, t >= 13: cells with t - x >= 10 satisfy cell(t+6, x, 0) = cell(t, x, 0) (period 6).
 - x-axis, t >= 8: cells with t - x < 10 satisfy cell(t+4, x+4, 0) = cell(t, x, 0) (front moves 4 per 4 steps).
 - No simple 2D period-6 law exists, so axis facts need an off-axis invariant.
+
+## Orchestrator notes (after run 1, 2026-12-13)
+- The |.| advice above caused the run-1 failures. State the cone LINEARLY and prove that first:
+  `∀ t : ℕ, ∀ i j : ℤ, ((t:ℤ) < i + j ∨ (t:ℤ) < i - j ∨ (t:ℤ) < j - i ∨ (t:ℤ) < -i - j) → cell 137 t i j = decide (t % 2 = 1)`
+  by `intro t; induction t with ...` (all i j at once); each neighbour hypothesis is then plain `omega`.
+  Then the main theorem: `|i|+|j| > t` implies the disjunction (`simp only [abs_eq_max_neg] at *; omega`).
+- Prior work: a full proof of A279141-44 is posted in lefttosolve2/open-math-agents PR #274756
+  (Codex/GPT-6, unmerged). Its lemma `Front137.outside` is exactly the linear cone above.

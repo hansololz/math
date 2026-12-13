@@ -20,6 +20,9 @@ Campaign folder (written by the orchestrator):
   problem.lean  imports, opens and definitions, then ONE final `theorem <main> ... := by sorry`.
                 No namespace. It must compile in playground/ (latest Mathlib).
   brief.md      informal statement, known results, ideas, suggested special cases.
+  seed.lean     optional: theorems with complete proofs from outside the campaign (machine-generated
+                certificate/table lemmas, results ported from public work). Checked by Lean at start
+                exactly like model proofs, then added to the library. Theorems only, no definitions.
 Outputs in the same folder: report.md, state.json, Proven.lean, log.txt, <main>.proved.lean.
 Create a file named STOP in the folder to end the run after the current proof attempt.
 """
@@ -49,6 +52,7 @@ SWEEP = """first
     | (simp {u}; done)
     | (norm_num {h} <;> omega)
     | (simp {h} at * <;> omega)
+    | (simp only [abs_eq_max_neg] at * <;> omega)
     | (grind {h}; done)
     | (aesop; done)
     | (nlinarith; done)
@@ -81,6 +85,13 @@ concrete special cases (small parameters, checkable by computation), weaker or p
 of the claim, and helper facts that a proof would need. Every lemma must be TRUE, clearly easier
 than the main theorem, and provable by a strong automated prover in under ~60 lines of Lean.
 Use only the definitions above and Mathlib. Names must be new and start with `{prefix}`.
+
+Write statements that automation can close:
+- `omega` cannot see |x|, so prefer linear forms: `t < |i| + |j|` is the same as
+  `t < i + j ∨ t < i - j ∨ t < j - i ∨ t < -i - j`. Prove the linear version first; derive the |.| one after.
+- For an induction, state the lemma for ALL positions at once (`∀ i j`, or `induction t generalizing i j`).
+- A fact about finitely many Bool/Fin values is best stated as a table, `∀ a b c : Bool, ...`
+  (closed by `decide`). Do not state concrete values of slow recursive definitions at specific inputs.
 
 Output exactly one ```lean block that contains only the lemmas, each in this form:
 -- why: <one line: what this lemma establishes and why it helps>
@@ -318,8 +329,26 @@ class Campaign:
         return keep
 
     # ---------- main loop ----------
+    def load_seed(self):
+        """Verify the theorems of seed.lean (if any) and add them to the library."""
+        p = self.dir / "seed.lean"
+        if not p.exists():
+            return
+        for n, c in decls(p.read_text(encoding="utf-8-sig")).items():
+            if n == self.main or self.s["lemmas"].get(n, {}).get("status") == "proven":
+                continue
+            ok, out = self.verify(n, header(c), f"```lean4\n{c}\n```", self.work / f"{n}_seed.lean")
+            self.log(f"  seed {n}: {'verified' if ok else 'REJECTED'}")
+            self.s["lemmas"][n] = {"statement": as_sorry(c), "why": "from seed.lean",
+                                   "round": 0, "by": "seed",
+                                   "status": "proven" if ok else "invalid"}
+            if ok:
+                self.s["lemmas"][n]["proof"] = out
+        self.save()
+
     def run(self):
         self.log(f"campaign {self.dir.name}: main theorem `{self.main}`")
+        self.load_seed()
         for _ in range(self.a.rounds):
             if self.stopped() or self.s["main"]["status"] == "proven":
                 break
