@@ -37,7 +37,14 @@ REVISE = """The proof failed to compile. Lean reported:
 
 Fix the proof. Return the complete corrected Lean 4 code in a ```lean4 block."""
 
-BANNED = re.compile(r"\b(sorry|admit|axiom|sorryAx)\b|native_decide|implemented_by|@\[extern")
+# Reject proofs that cheat (sorry, axiom, ...) or run code while Lean checks them
+# (#eval, run_cmd, IO actions, new syntax or elaborators). A real proof never needs these.
+BANNED = re.compile(
+    r"\b(sorry|admit|axiom|sorryAx|initialize|builtin_initialize|elab|elab_rules|macro|macro_rules"
+    r"|syntax|run_cmd|run_tac|run_elab|run_meta|unsafe)\b"
+    r"|#(eval|exec|run|print\s+raw)\b|\bIO\.|\bSystem\.|\bLean\.Elab\b|\bLean\.Meta\b|\bopen\s+(IO|System|Lean)\b"
+    r"|native_decide|implemented_by|@\[extern|@\[export"
+)
 
 
 def chat(model, messages, temperature):

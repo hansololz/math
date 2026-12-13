@@ -5,23 +5,39 @@
     "ollama": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "Ollama (local)",
-      "options": { "baseURL": "http://127.0.0.1:11434/v1" },
+      "options": {
+        "baseURL": "http://127.0.0.1:11434/v1"
+      },
       "models": {
-        "gpt-oss-agent": { "name": "gpt-oss 20B (fast, 32k ctx)" },
-        "qwen4-agent": { "name": "Qwen4 35B-A3B (smarter, slower, 64k ctx)" },
-        "goedel-prover": { "name": "Goedel-Prover-V2 8B (Lean proofs, no tool use)" }
+        "gpt-oss-agent": {
+          "name": "gpt-oss 20B (fast, 32k ctx)"
+        },
+        "qwen4-agent": {
+          "name": "Qwen4 35B-A3B (smarter, slower, 64k ctx)"
+        },
+        "goedel-prover": {
+          "name": "Goedel-Prover-V2 8B (Lean proofs, no tool use)"
+        }
       }
     }
   },
   "mcp": {
     "lean": {
       "type": "local",
-      "command": ["lean-lsp-mcp"],
+      "command": [
+        "lean-lsp-mcp"
+      ],
       "environment": {
         "LEAN_PROJECT_PATH": "C:/Users/David/Desktop/math/playground"
       },
       "enabled": true,
       "timeout": 120000
     }
+  },
+  "permission": {
+    "edit": "ask",
+    "bash": "ask",
+    "webfetch": "ask",
+    "external_directory": "deny"
   }
 }
