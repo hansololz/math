@@ -1,0 +1,18 @@
+{
+ "round": 1,
+ "lemmas": {},
+ "main": {
+  "status": "proven",
+  "attempts": 4,
+  "by": "prover",
+  "at_hours": 0.11
+ },
+ "seconds": 400.12963461875916,
+ "rounds": [
+  {
+   "round": 1,
+   "proposed": 0,
+   "proven": 0
+  }
+ ]
+}
