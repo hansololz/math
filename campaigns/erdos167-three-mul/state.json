@@ -1,0 +1,158 @@
+{
+ "round": 4,
+ "lemmas": {
+  "r1_isNClique_card_eq_three": {
+   "statement": "theorem r1_isNClique_card_eq_three (G : SimpleGraph V) {t : Finset V}\n    (ht : G.IsNClique 3 t) : t.card = 3 := by\n  sorry",
+   "why": "obtains the cardinality of a triangle, needed to bound edge counts.",
+   "round": 1,
+   "by": "prover",
+   "status": "proven",
+   "proof": "theorem r1_isNClique_card_eq_three (G : SimpleGraph V) {t : Finset V}\n    (ht : G.IsNClique 3 t) : t.card = 3 := by\n  have h_card : t.card = 3 := by\n    have h₁ : t.card = 3 := ht.2\n    exact h₁\n  \n  exact h_card"
+  },
+  "r1_triangle_edge_mem_edgeSet": {
+   "statement": "theorem r1_triangle_edge_mem_edgeSet (G : SimpleGraph V) {t : Finset V}\n    (ht : G.IsNClique 3 t) {a b : V}\n    (ha : a ∈ t) (hb : b ∈ t) (hab : a ≠ b) : s(a,b) ∈ G.edgeSet := by\n  sorry",
+   "why": "each edge of a triangle lies in the graph's edge set.",
+   "round": 1,
+   "by": "prover",
+   "status": "proven",
+   "proof": "theorem r1_triangle_edge_mem_edgeSet (G : SimpleGraph V) {t : Finset V}\n    (ht : G.IsNClique 3 t) {a b : V}\n    (ha : a ∈ t) (hb : b ∈ t) (hab : a ≠ b) : s(a,b) ∈ G.edgeSet := by\n  have h_adj : G.Adj a b := by\n    have h₁ : G.Adj a b := by\n      have h₂ : a ∈ t := ha\n      have h₃ : b ∈ t := hb\n      have h₄ : a ≠ b := hab\n      have h₅ : G.IsClique t := ht.1\n      have h₆ : G.Adj a b := by\n        apply h₅\n        <;> simp_all [Finset.mem_singleton]\n        <;> aesop\n      exact h₆\n    exact h₁\n  \n  have h_main : s(a, b) ∈ G.edgeSet := by\n    have h₁ : G.Adj a b := h_adj\n    have h₂ : s(a, b) ∈ G.edgeSet := by\n      -- Use the fact that `G.Adj a b` is equivalent to `s(a, b) ∈ G.edgeSet`\n      simpa [SimpleGraph.mem_edgeSet] using h₁\n    exact h₂\n  \n  exact h_main"
+  },
+  "r1_packing_inter_card_le_one": {
+   "statement": "theorem r1_packing_inter_card_le_one (G : SimpleGraph V) {T : Finset (Finset V)}\n    (hT : IsTrianglePacking G T) {t s : Finset V}\n    (ht : t ∈ T) (hs : s ∈ T) (hne : t ≠ s) : (t ∩ s).card ≤ 1 := by\n  sorry",
+   "why": "distinct triangles in a packing have at most one vertex in common.",
+   "round": 1,
+   "by": "prover",
+   "status": "proven",
+   "proof": "theorem r1_packing_inter_card_le_one (G : SimpleGraph V) {T : Finset (Finset V)}\n    (hT : IsTrianglePacking G T) {t s : Finset V}\n    (ht : t ∈ T) (hs : s ∈ T) (hne : t ≠ s) : (t ∩ s).card ≤ 1 := by\n  have h_main : (t ∩ s).card ≤ 1 := by\n    have h₁ : (T : Set (Finset V)).Pairwise (fun s t ↦ (s ∩ t).card ≤ 1) := hT.2\n    have h₂ : t ≠ s := hne\n    have h₃ : (t ∩ s).card ≤ 1 := by\n      have h₄ : (t ∩ s).card ≤ 1 := by\n        -- Use the pairwise intersection condition to get the desired result\n        have h₅ : (t ∩ s).card ≤ 1 := by\n          -- Apply the pairwise intersection condition\n          have h₆ := h₁ (by simpa using ht) (by simpa using hs) h₂\n          simpa using h₆\n        exact h₅\n      exact h₄\n    exact h₃\n  exact h_main"
+  },
+  "r1_deleteEdges_adj_iff": {
+   "statement": "theorem r1_deleteEdges_adj_iff (G : SimpleGraph V) (S : Set (Sym2 V)) {a b : V} :\n    (G.deleteEdges S).Adj a b ↔ G.Adj a b ∧ s(a,b) ∉ S := by\n  sorry",
+   "why": "",
+   "round": 1,
+   "by": "tactics",
+   "status": "proven",
+   "proof": "theorem r1_deleteEdges_adj_iff (G : SimpleGraph V) (S : Set (Sym2 V)) {a b : V} :\n    (G.deleteEdges S).Adj a b ↔ G.Adj a b ∧ s(a,b) ∉ S := by\n  first\n      | (decide; done)\n      | (decide +kernel; done)\n      | (omega; done)\n      | (norm_num [IsTrianglePacking, CanBeMadeTriangleFree]; done)\n      | (simp [IsTrianglePacking, CanBeMadeTriangleFree]; done)\n      | (norm_num [IsTrianglePacking, CanBeMadeTriangleFree, SimpleGraph.deleteEdges_adj, SimpleGraph.Subgraph.deleteEdges_adj, SimpleGraph.adj_congr_of_sym2, SimpleGraph.Subgraph.adj_congr_of_sym2] <;> omega)\n      | (simp [IsTrianglePacking, CanBeMadeTriangleFree, SimpleGraph.deleteEdges_adj, SimpleGraph.Subgraph.deleteEdges_adj, SimpleGraph.adj_congr_of_sym2, SimpleGraph.Subgraph.adj_congr_of_sym2] at * <;> omega)\n      | (simp only [abs_eq_max_neg] at * <;> omega)\n      | (grind [IsTrianglePacking, CanBeMadeTriangleFree, SimpleGraph.deleteEdges_adj, SimpleGraph.Subgraph.deleteEdges_adj, SimpleGraph.adj_congr_of_sym2, SimpleGraph.Subgraph.adj_congr_of_sym2]; done)\n      | (aesop; done)\n      | (nlinarith; done)\n      | (positivity; done)"
+  },
+  "r1_triangle_edges_not_in_S": {
+   "statement": "theorem r1_triangle_edges_not_in_S (G : SimpleGraph V) (S : Set (Sym2 V))\n    {u : Finset V}\n    (hu : (G.deleteEdges S).IsNClique 3 u) {a b : V}\n    (ha : a ∈ u) (hb : b ∈ u) (hab : a ≠ b) : s(a,b) ∉ S := by\n  sorry",
+   "why": "a triangle that survives after deleting edges S must use only edges outside S.",
+   "round": 1,
+   "by": "prover",
+   "status": "proven",
+   "proof": "theorem r1_triangle_edges_not_in_S (G : SimpleGraph V) (S : Set (Sym2 V))\n    {u : Finset V}\n    (hu : (G.deleteEdges S).IsNClique 3 u) {a b : V}\n    (ha : a ∈ u) (hb : b ∈ u) (hab : a ≠ b) : s(a,b) ∉ S := by\n  have h_main : s(a, b) ∉ S := by\n    by_contra h\n    have h₁ : (G.deleteEdges S).Adj a b := by\n      have h₂ : (G.deleteEdges S).IsNClique 3 u := hu\n      have h₃ : a ∈ u := ha\n      have h₄ : b ∈ u := hb\n      have h₅ : a ≠ b := hab\n      have h₆ : (G.deleteEdges S).IsClique u := h₂.1\n      have h₇ : (G.deleteEdges S).Adj a b := by\n        apply h₆\n        <;> simp_all [Finset.mem_singleton]\n        <;> aesop\n      exact h₇\n    have h₂ : ¬(G.deleteEdges S).Adj a b := by\n      have h₃ : s(a, b) ∈ S := h\n      have h₄ : (G.deleteEdges S).Adj a b ↔ G.Adj a b ∧ s(a, b) ∉ S := by\n        rw [r1_deleteEdges_adj_iff]\n      have h₅ : ¬(G.deleteEdges S).Adj a b := by\n        rw [h₄]\n        simp [h₃]\n      exact h₅\n    exact h₂ h₁\n  exact h_main"
+  },
+  "r1_insert_into_packing_is_packing": {
+   "statement": "theorem r1_insert_into_packing_is_packing (G : SimpleGraph V) {T : Finset (Finset V)}\n    (hT : IsTrianglePacking G T) {u : Finset V}\n    (hu : G.IsNClique 3 u) (hu_not_mem : u ∉ T)\n    (h_inter : ∀ t ∈ T, (t ∩ u).card ≤ 1) : IsTrianglePacking G (insert u T) := by\n  sorry",
+   "why": "",
+   "round": 1,
+   "by": null,
+   "status": "failed"
+  },
+  "r2_edges_of_triangle_subset_edgeSet": {
+   "statement": "theorem r2_edges_of_triangle_subset_edgeSet (G : SimpleGraph V) {t : Finset V}\n    (ht : G.IsNClique 3 t) :\n    ((t ×ˢ t).filter (fun p => p.1 ≠ p.2).image Sym2.mk) ⊆ G.edgeSet := by\n  sorry",
+   "status": "invalid",
+   "why": "the set of edges of a triangle is contained in the edge set of `G`",
+   "round": 2
+  },
+  "r2_card_edges_of_triangle_le_three": {
+   "statement": "theorem r2_card_edges_of_triangle_le_three (G : SimpleGraph V) {t : Finset V}\n    (ht : G.IsNClique 3 t) :\n    ((t ×ˢ t).filter (fun p => p.1 ≠ p.2).image Sym2.mk).card ≤ 3 := by\n  sorry",
+   "status": "invalid",
+   "why": "the number of distinct edges of a triangle is at most 3",
+   "round": 2
+  },
+  "r2_union_edges_card_le_three_mul_card": {
+   "statement": "theorem r2_union_edges_card_le_three_mul_card (G : SimpleGraph V) (T : Finset (Finset V))\n    (hT : IsTrianglePacking G T) :\n    (T.biUnion fun t => (t ×ˢ t).filter (fun p => p.1 ≠ p.2).image Sym2.mk).card ≤ 3 * T.card := by\n  sorry",
+   "status": "invalid",
+   "why": "the union of the edge sets of all triangles in a packing has cardinal ≤ 3·|T|",
+   "round": 2
+  },
+  "r2_S_card_le_three_mul_k": {
+   "statement": "theorem r2_S_card_le_three_mul_k (G : SimpleGraph V) (T : Finset (Finset V))\n    (hT : IsTrianglePacking G T) (hk : T.card ≤ k) :\n    (T.biUnion fun t => (t ×ˢ t).filter (fun p => p.1 ≠ p.2).image Sym2.mk).card ≤ 3 * k := by\n  sorry",
+   "status": "invalid",
+   "why": "for a packing of size ≤ k, the set of all edges of its triangles has cardinal ≤ 3k",
+   "round": 2
+  },
+  "r2_exists_max_packing": {
+   "statement": "theorem r2_exists_max_packing (G : SimpleGraph V) :\n    ∃ T, IsTrianglePacking G T ∧ ∀ T', IsTrianglePacking G T' → T.card ≥ T'.card := by\n  sorry",
+   "why": "existence of a packing with maximal cardinal among all packings",
+   "round": 2,
+   "by": null,
+   "status": "failed"
+  },
+  "r3_edge_of_triangle_in_S": {
+   "statement": "theorem r3_edge_of_triangle_in_S {V} [DecidableEq V] (G : SimpleGraph V) (T : Finset (Finset V))\n    (hT : IsTrianglePacking G T) {t : Finset V} (ht : t ∈ T) {a b : V}\n    (ha : a ∈ t) (hb : b ∈ t) (hab : a ≠ b) :\n    s(a,b) ∈\n      (T.biUnion fun t' => (t' ×ˢ t').filter (fun p => p.1 ≠ p.2).image Sym2.mk) := by\n  sorry",
+   "status": "invalid",
+   "why": "",
+   "round": 3
+  },
+  "r3_no_triangle_in_G_after_deletion_if_S_contains_edges": {
+   "statement": "theorem r3_no_triangle_in_G_after_deletion_if_S_contains_edges {V} [DecidableEq V]\n    (G : SimpleGraph V) (S : Set (Sym2 V)) {t : Finset V}\n    (ht : G.IsNClique 3 t) (hS : ∀ a b ∈ t, a ≠ b → s(a,b) ∈ S) :\n    ¬ (G.deleteEdges S).IsNClique 3 t := by\n  sorry",
+   "status": "invalid",
+   "why": "",
+   "round": 3
+  },
+  "r3_inter_card_le_one_from_no_common_edge": {
+   "statement": "theorem r3_inter_card_le_one_from_no_common_edge {V} [DecidableEq V]\n    (G : SimpleGraph V) {t s : Finset V}\n    (ht : G.IsNClique 3 t) (hs : G.IsNClique 3 s)\n    (hnoedge : ¬ ∃ a b ∈ t, a ≠ b ∧ a ∈ s ∧ b ∈ s) :\n    (t ∩ s).card ≤ 1 := by\n  sorry",
+   "status": "invalid",
+   "why": "",
+   "round": 3
+  },
+  "r3_edge_disjoint_for_packing": {
+   "statement": "theorem r3_edge_disjoint_for_packing {V} [DecidableEq V] (G : SimpleGraph V)\n    (T : Finset (Finset V)) (hT : IsTrianglePacking G T) :\n    ∀ t s ∈ T, t ≠ s →\n      Disjoint\n        ((t ×ˢ t).filter (fun p => p.1 ≠ p.2).image Sym2.mk)\n        ((s ×ˢ s).filter (fun p => p.1 ≠ p.2).image Sym2.mk) := by\n  sorry",
+   "status": "invalid",
+   "why": "",
+   "round": 3
+  },
+  "r3_insert_into_packing_is_packing": {
+   "statement": "theorem r3_insert_into_packing_is_packing {V} [DecidableEq V] (G : SimpleGraph V)\n    {T : Finset (Finset V)} (hT : IsTrianglePacking G T) {u : Finset V}\n    (hu : G.IsNClique 3 u) (hu_not_mem : u ∉ T)\n    (h_inter : ∀ t ∈ T, (t ∩ u).card ≤ 1) :\n    IsTrianglePacking G (insert u T) := by\n  sorry",
+   "why": "",
+   "round": 3,
+   "by": null,
+   "status": "failed"
+  },
+  "r3_exists_max_packing": {
+   "statement": "theorem r3_exists_max_packing {V} [DecidableEq V] (G : SimpleGraph V) :\n    ∃ T, IsTrianglePacking G T ∧\n      ∀ T', IsTrianglePacking G T' → T.card ≥ T'.card := by\n  sorry",
+   "why": "",
+   "round": 3,
+   "by": null,
+   "status": "failed"
+  },
+  "r4_exists_edge_set_of_packing": {
+   "statement": "theorem r4_exists_edge_set_of_packing (G : SimpleGraph V) (T : Finset (Finset V))\n    (hT : IsTrianglePacking G T) :\n    ∃ S : Finset (Sym2 V),\n      (S : Set (Sym2 V)) ⊆ G.edgeSet ∧\n      S.card ≤ 3 * T.card ∧\n      ∀ t ∈ T, ∀ a ∈ t, ∀ b ∈ t, a ≠ b → s(a,b) ∈ S := by\n  sorry",
+   "why": "",
+   "round": 4,
+   "by": null,
+   "status": "failed"
+  },
+  "r4_triangle_in_deleteEdges_not_in_T": {
+   "statement": "theorem r4_triangle_in_deleteEdges_not_in_T (G : SimpleGraph V) (T : Finset (Finset V))\n    (hT : IsTrianglePacking G T) (S : Finset (Sym2 V))\n    (hS_subset : (S : Set (Sym2 V)) ⊆ G.edgeSet)\n    (hS_edges : ∀ t ∈ T, ∀ a ∈ t, ∀ b ∈ t, a ≠ b → s(a,b) ∈ S)\n    {u : Finset V}\n    (hu : (G.deleteEdges (S : Set (Sym2 V))).IsNClique 3 u) :\n    u ∉ T := by\n  sorry",
+   "why": "",
+   "round": 4,
+   "by": "prover",
+   "status": "proven",
+   "proof": "theorem r4_triangle_in_deleteEdges_not_in_T (G : SimpleGraph V) (T : Finset (Finset V))\n    (hT : IsTrianglePacking G T) (S : Finset (Sym2 V))\n    (hS_subset : (S : Set (Sym2 V)) ⊆ G.edgeSet)\n    (hS_edges : ∀ t ∈ T, ∀ a ∈ t, ∀ b ∈ t, a ≠ b → s(a,b) ∈ S)\n    {u : Finset V}\n    (hu : (G.deleteEdges (S : Set (Sym2 V))).IsNClique 3 u) :\n    u ∉ T := by\n  have h_main : u ∉ T := by\n    intro h_u_in_T\n    have h₁ : (G.IsNClique 3 u) := by\n      have h₂ : (∀ t ∈ T, G.IsNClique 3 t) := hT.1\n      have h₃ : u ∈ T := h_u_in_T\n      exact h₂ u h₃\n    have h₂ : (G.IsClique u) := h₁.1\n    have h₃ : u.card = 3 := h₁.2\n    have h₄ : u.Nonempty := by\n      rw [Finset.nonempty_iff_ne_empty]\n      intro h\n      rw [h] at h₃\n      norm_num at h₃\n    obtain ⟨a, ha⟩ := h₄\n    have h₅ : a ∈ u := ha\n    have h₆ : (G.IsClique u) := h₂\n    have h₇ : (G.IsClique u) := h₂\n    have h₈ : u.card = 3 := h₃\n    have h₉ : ∃ (b : V), b ∈ u ∧ b ≠ a := by\n      by_contra h\n      push_neg at h\n      have h₁₀ : u ⊆ {a} := by\n        intro b hb\n        have h₁₁ : b = a := by\n          by_cases h₁₂ : b = a\n          · exact h₁₂\n          · have h₁₃ : b ≠ a := h₁₂\n            have h₁₄ : b ∈ u := hb\n            have h₁₅ : b ≠ a := h₁₃\n            have h₁₆ : ¬(b ∈ u ∧ b ≠ a) := by tauto\n            tauto\n        rw [h₁₁]\n        <;> simp [ha]\n      have h₁₁ : u.card ≤ 1 := by\n        have h₁₂ : u ⊆ {a} := h₁₀\n        have h₁₃ : u.card ≤ ({a} : Finset V).card := Finset.card_le_card h₁₂\n        have h₁₄ : ({a} : Finset V).card = 1 := by simp\n        linarith\n      linarith\n    obtain ⟨b, hb, hb_ne⟩ := h₉\n    have h₁₀ : a ≠ b := by\n      intro h_eq\n      apply hb_ne\n      simp_all\n    have h₁₁ : (G.Adj a b) := by\n      have h₁₂ : (G.IsClique u) := h₂\n      have h₁₃ : a ∈ u := h₅\n      have h₁₄ : b ∈ u := hb\n      have h₁₅ : (G.Adj a b) := by\n        apply h₁₂\n        <;> simp_all [Finset.mem_singleton]\n        <;> aesop\n      exact h₁₅\n    have h₁₂ : (G.deleteEdges (S : Set (Sym2 V))).Adj a b := by\n      have h₁₃ : (G.deleteEdges (S : Set (Sym2 V))).IsNClique 3 u := hu\n      have h₁₄ : a ∈ u := h₅\n      have h₁₅ : b ∈ u := hb\n      have h₁₆ : a ≠ b := h₁₀\n      have h₁₇ : (G.deleteEdges (S : Set (Sym2 V))).IsClique u := h₁₃.1\n      have h₁₈ : (G.deleteEdges (S : Set (Sym2 V))).Adj a b := by\n        apply h₁₇\n        <;> simp_all [Finset.mem_singleton]\n        <;> aesop\n      exact h₁₈\n    have h₁₃ : s(a, b) ∉ (S : Set (Sym2 V)) := by\n      have h₁₄ : (G.deleteEdges (S : Set (Sym2 V))).Adj a b ↔ G.Adj a b ∧ s(a, b) ∉ (S : Set (Sym2 V)) := by\n        rw [r1_deleteEdges_adj_iff]\n        <;> simp [Set.mem_coe]\n      have h₁₅ : (G.deleteEdges (S : Set (Sym2 V))).Adj a b := h₁₂\n      have h₁₆ : G.Adj a b ∧ s(a, b) ∉ (S : Set (Sym2 V)) := by\n        rw [h₁₄] at h₁₅\n        exact h₁₅\n      exact h₁₆.2\n    have h₁₄ : s(a, b) ∈ (S : Set (Sym2 V)) := by\n      have h₁₅ : u ∈ T := h_u_in_T\n      have h₁₆ : ∀ a ∈ u, ∀ b ∈ u, a ≠ b → s(a, b) ∈ S := hS_edges u h₁₅\n      have h₁₇ : a ∈ u := h₅\n      have h₁₈ : b ∈ u := hb\n      have h₁₉ : a ≠ b := h₁₀\n      have h₂₀ : s(a, b) ∈ S := h₁₆ a h₁₇ b h₁₈ h₁₉\n      exact h₂₀\n    have h₁₅ : s(a, b) ∉ (S : Set (Sym2 V)) := h₁₃\n    have h₁₆ : s(a, b) ∈ (S : Set (Sym2 V)) := h₁₄\n    exact h₁₅ h₁₆\n  exact h_main"
+  }
+ },
+ "main": {
+  "status": "open",
+  "attempts": 6
+ },
+ "seconds": 9117.324506998062,
+ "rounds": [
+  {
+   "round": 1,
+   "proposed": 6,
+   "proven": 5
+  },
+  {
+   "round": 2,
+   "proposed": 1,
+   "proven": 0
+  },
+  {
+   "round": 3,
+   "proposed": 2,
+   "proven": 0
+  }
+ ]
+}
