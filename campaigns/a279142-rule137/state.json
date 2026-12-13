@@ -1,0 +1,216 @@
+{
+ "round": 4,
+ "lemmas": {
+  "r1_cell_zero": {
+   "statement": "theorem r1_cell_zero (i j : ℤ) : cell 137 0 i j = decide (i = 0 ∧ j = 0) := by\n  sorry",
+   "why": "base case for the induction on time",
+   "round": 1,
+   "by": "tactics",
+   "status": "proven",
+   "proof": "theorem r1_cell_zero (i j : ℤ) : cell 137 0 i j = decide (i = 0 ∧ j = 0) := by\n  first\n      | (decide; done)\n      | (decide +kernel; done)\n      | (omega; done)\n      | (norm_num [cell, a]; done)\n      | (simp [cell, a]; done)\n      | (norm_num [cell, a, Bool.decide_congr, Bool.decide_false, Bool.decide_iff, Bool.decide_true] <;> omega)\n      | (simp [cell, a, Bool.decide_congr, Bool.decide_false, Bool.decide_iff, Bool.decide_true] at * <;> omega)\n      | (grind [cell, a, Bool.decide_congr, Bool.decide_false, Bool.decide_iff, Bool.decide_true]; done)\n      | (aesop; done)\n      | (nlinarith; done)\n      | (positivity; done)"
+  },
+  "r1_bit0": {
+   "statement": "theorem r1_bit0 : Nat.testBit 137 0 = true := by\n  sorry",
+   "why": "the lowest bit of the Wolfram code 137 is 1",
+   "round": 1,
+   "by": "tactics",
+   "status": "proven",
+   "proof": "theorem r1_bit0 : Nat.testBit 137 0 = true := by\n  first\n      | (decide; done)\n      | (decide +kernel; done)\n      | (omega; done)\n      | (norm_num [cell, a]; done)\n      | (simp [cell, a]; done)\n      | (norm_num [cell, a, Nat.testBit_land, Nat.testBit_ldiff, Nat.testBit_lor, Int.testBit_bitwise] <;> omega)\n      | (simp [cell, a, Nat.testBit_land, Nat.testBit_ldiff, Nat.testBit_lor, Int.testBit_bitwise] at * <;> omega)\n      | (grind [cell, a, Nat.testBit_land, Nat.testBit_ldiff, Nat.testBit_lor, Int.testBit_bitwise]; done)\n      | (aesop; done)\n      | (nlinarith; done)\n      | (positivity; done)"
+  },
+  "r1_bit9": {
+   "statement": "theorem r1_bit9 : Nat.testBit 137 9 = false := by\n  sorry",
+   "why": "the bit 9 of the Wolfram code 137 is 0",
+   "round": 1,
+   "by": "tactics",
+   "status": "proven",
+   "proof": "theorem r1_bit9 : Nat.testBit 137 9 = false := by\n  first\n      | (decide; done)\n      | (decide +kernel; done)\n      | (omega; done)\n      | (norm_num [cell, a]; done)\n      | (simp [cell, a]; done)\n      | (norm_num [cell, a, Nat.testBit_eq_false_of_lt, Nat.zero_of_testBit_eq_false, Nat.testBit_land, Nat.testBit_ldiff] <;> omega)\n      | (simp [cell, a, Nat.testBit_eq_false_of_lt, Nat.zero_of_testBit_eq_false, Nat.testBit_land, Nat.testBit_ldiff] at * <;> omega)\n      | (grind [cell, a, Nat.testBit_eq_false_of_lt, Nat.zero_of_testBit_eq_false, Nat.testBit_land, Nat.testBit_ldiff]; done)\n      | (aesop; done)\n      | (nlinarith; done)\n      | (positivity; done)"
+  },
+  "r1_all_false": {
+   "statement": "theorem r1_all_false (t i j : ℕ)\n    (h0 : cell 137 t i j = false)\n    (h1 : cell 137 t (i + 1) j = false)\n    (h2 : cell 137 t (i - 1) j = false)\n    (h3 : cell 137 t i (j + 1) = false)\n    (h4 : cell 137 t i (j - 1) = false) :\n    cell 137 (t + 1) i j = true := by\n  sorry",
+   "why": "if all five neighbour cells at time t are OFF, the next cell is ON",
+   "round": 1,
+   "by": "prover",
+   "status": "proven",
+   "proof": "theorem r1_all_false (t i j : ℕ)\n    (h0 : cell 137 t i j = false)\n    (h1 : cell 137 t (i + 1) j = false)\n    (h2 : cell 137 t (i - 1) j = false)\n    (h3 : cell 137 t i (j + 1) = false)\n    (h4 : cell 137 t i (j - 1) = false) :\n    cell 137 (t + 1) i j = true := by\n  have h5 : (cell 137 t i j).toNat = 0 := by\n    simp_all [Bool.toNat]\n    <;> aesop\n  \n  have h6 : (cell 137 t (i + 1) j).toNat = 0 := by\n    simp_all [Bool.toNat]\n    <;> aesop\n  \n  have h7 : (cell 137 t (i - 1) j).toNat = 0 := by\n    simp_all [Bool.toNat]\n    <;> aesop\n  \n  have h8 : (cell 137 t i (j + 1)).toNat = 0 := by\n    simp_all [Bool.toNat]\n    <;> aesop\n  \n  have h9 : (cell 137 t i (j - 1)).toNat = 0 := by\n    simp_all [Bool.toNat]\n    <;> aesop\n  \n  have h10 : cell 137 (t + 1) i j = true := by\n    have h10₁ : cell 137 (t + 1) i j = (137 : ℕ).testBit ((cell 137 t i j).toNat + 2 * ((cell 137 t (i + 1) j).toNat + (cell 137 t (i - 1) j).toNat + (cell 137 t i (j + 1)).toNat + (cell 137 t i (j - 1)).toNat)) := by\n      rfl\n    rw [h10₁]\n    have h10₂ : (cell 137 t i j).toNat = 0 := h5\n    have h10₃ : (cell 137 t (i + 1) j).toNat = 0 := h6\n    have h10₄ : (cell 137 t (i - 1) j).toNat = 0 := h7\n    have h10₅ : (cell 137 t i (j + 1)).toNat = 0 := h8\n    have h10₆ : (cell 137 t i (j - 1)).toNat = 0 := h9\n    rw [h10₂, h10₃, h10₄, h10₅, h10₆]\n    <;> simp [Nat.testBit_zero]\n    <;> decide\n  \n  exact h10"
+  },
+  "r1_all_true": {
+   "statement": "theorem r1_all_true (t i j : ℕ)\n    (h0 : cell 137 t i j = true)\n    (h1 : cell 137 t (i + 1) j = true)\n    (h2 : cell 137 t (i - 1) j = true)\n    (h3 : cell 137 t i (j + 1) = true)\n    (h4 : cell 137 t i (j - 1) = true) :\n    cell 137 (t + 1) i j = false := by\n  sorry",
+   "why": "if all five neighbour cells at time t are ON, the next cell is OFF",
+   "round": 1,
+   "by": "prover",
+   "status": "proven",
+   "proof": "theorem r1_all_true (t i j : ℕ)\n    (h0 : cell 137 t i j = true)\n    (h1 : cell 137 t (i + 1) j = true)\n    (h2 : cell 137 t (i - 1) j = true)\n    (h3 : cell 137 t i (j + 1) = true)\n    (h4 : cell 137 t i (j - 1) = true) :\n    cell 137 (t + 1) i j = false := by\n  have h_sum : (cell 137 t i j).toNat + 2 * ((cell 137 t (i + 1) j).toNat + (cell 137 t (i - 1) j).toNat + (cell 137 t i (j + 1)).toNat + (cell 137 t i (j - 1)).toNat) = 9 := by\n    have h5 : (cell 137 t i j).toNat = 1 := by\n      simp_all [Bool.toNat]\n      <;> aesop\n    have h6 : (cell 137 t (i + 1) j).toNat = 1 := by\n      simp_all [Bool.toNat]\n      <;> aesop\n    have h7 : (cell 137 t (i - 1) j).toNat = 1 := by\n      simp_all [Bool.toNat]\n      <;> aesop\n    have h8 : (cell 137 t i (j + 1)).toNat = 1 := by\n      simp_all [Bool.toNat]\n      <;> aesop\n    have h9 : (cell 137 t i (j - 1)).toNat = 1 := by\n      simp_all [Bool.toNat]\n      <;> aesop\n    -- Summing up the contributions from each cell and their neighbors\n    simp [h5, h6, h7, h8, h9]\n    <;> ring_nf\n    <;> norm_num\n    <;> aesop\n  \n  have h_testBit : Nat.testBit 137 9 = false := by\n    norm_num [Nat.testBit_eq_false_of_lt]\n    <;> decide\n  \n  have h_main : cell 137 (t + 1) i j = false := by\n    have h₁ : cell 137 (t + 1) i j = (137 : ℕ).testBit ((cell 137 t i j).toNat + 2 * ((cell 137 t (i + 1) j).toNat + (cell 137 t (i - 1) j).toNat + (cell 137 t i (j + 1)).toNat + (cell 137 t i (j - 1)).toNat)) := by\n      rfl\n    rw [h₁]\n    have h₂ : (cell 137 t i j).toNat + 2 * ((cell 137 t (i + 1) j).toNat + (cell 137 t (i - 1) j).toNat + (cell 137 t i (j + 1)).toNat + (cell 137 t i (j - 1)).toNat) = 9 := h_sum\n    rw [h₂]\n    have h₃ : Nat.testBit 137 9 = false := h_testBit\n    simp [h₃]\n    <;> aesop\n  \n  exact h_main"
+  },
+  "r1_abs_nonneg": {
+   "statement": "theorem r1_abs_nonneg (x : ℤ) : 0 ≤ |x| := by\n  sorry",
+   "why": "basic property of absolute value, used in distance arguments",
+   "round": 1,
+   "by": "tactics",
+   "status": "proven",
+   "proof": "theorem r1_abs_nonneg (x : ℤ) : 0 ≤ |x| := by\n  first\n      | (decide; done)\n      | (decide +kernel; done)\n      | (omega; done)\n      | (norm_num [cell, a]; done)\n      | (simp [cell, a]; done)\n      | (norm_num [cell, a] <;> omega)\n      | (simp [cell, a] at * <;> omega)\n      | (grind [cell, a]; done)\n      | (aesop; done)\n      | (nlinarith; done)\n      | (positivity; done)"
+  },
+  "r2_cell_boundary_value": {
+   "statement": "theorem r2_cell_boundary_value (t i j : ℤ) (h : (t : ℤ) = |i| + |j|) :\n    cell 137 t i j = decide (t % 2 = 1) := by\n  sorry",
+   "status": "invalid",
+   "why": "on the boundary of the L1 ball the rule‑137 cell equals the parity of time",
+   "round": 2
+  },
+  "r2_cell_zero_outside": {
+   "statement": "theorem r2_cell_zero_outside (i j : ℤ) (h : |i| + |j| > 0) : cell 137 0 i j = false := by\n  sorry",
+   "why": "outside the initial cell at t = 0, all cells are OFF",
+   "round": 2,
+   "by": "prover",
+   "status": "proven",
+   "proof": "theorem r2_cell_zero_outside (i j : ℤ) (h : |i| + |j| > 0) : cell 137 0 i j = false := by\n  have h_main : cell 137 0 i j = false := by\n    have h₁ : cell 137 0 i j = decide (i = 0 ∧ j = 0) := by\n      rfl\n    rw [h₁]\n    have h₂ : ¬(i = 0 ∧ j = 0) := by\n      intro h₃\n      have h₄ : i = 0 := h₃.1\n      have h₅ : j = 0 := h₃.2\n      have h₆ : |i| + |j| > 0 := h\n      rw [h₄, h₅] at h₆\n      norm_num at h₆\n      <;> simp_all [abs_of_nonneg, abs_of_nonpos, le_of_lt]\n      <;> omega\n    simp_all [Bool.decide_eq_false]\n    <;> aesop\n  exact h_main"
+  },
+  "r2_cell_one_outside": {
+   "statement": "theorem r2_cell_one_outside (i j : ℤ) (h : |i| + |j| > 1) : cell 137 1 i j = true := by\n  sorry",
+   "why": "for t = 1 outside the radius 1, the background is ON",
+   "round": 2,
+   "by": "prover",
+   "status": "proven",
+   "proof": "theorem r2_cell_one_outside (i j : ℤ) (h : |i| + |j| > 1) : cell 137 1 i j = true := by\n  have h₁ : cell 137 1 i j = true := by\n    have h₂ : cell 137 1 i j = (137 : ℕ).testBit ((cell 137 0 i j).toNat + 2 * ((cell 137 0 (i + 1) j).toNat + (cell 137 0 (i - 1) j).toNat + (cell 137 0 i (j + 1)).toNat + (cell 137 0 i (j - 1)).toNat)) := by\n      rfl\n    rw [h₂]\n    have h₃ : (cell 137 0 i j).toNat = 0 := by\n      have h₄ : cell 137 0 i j = false := by\n        by_contra h₅\n        have h₆ : cell 137 0 i j = true := by\n          simp_all [cell]\n          <;> aesop\n        have h₇ : i = 0 ∧ j = 0 := by\n          simp_all [cell]\n          <;> aesop\n        have h₈ : |i| + |j| > 1 := h\n        have h₉ : i = 0 := h₇.1\n        have h₁₀ : j = 0 := h₇.2\n        rw [h₉, h₁₀] at h₈\n        norm_num [abs_of_nonneg, abs_of_nonpos] at h₈\n        <;> linarith\n      simp_all [Bool.toNat]\n      <;> aesop\n    have h₄ : (cell 137 0 (i + 1) j).toNat = 0 := by\n      have h₅ : cell 137 0 (i + 1) j = false := by\n        by_contra h₆\n        have h₇ : cell 137 0 (i + 1) j = true := by\n          simp_all [cell]\n          <;> aesop\n        have h₈ : i + 1 = 0 ∧ j = 0 := by\n          simp_all [cell]\n          <;> aesop\n        have h₉ : i + 1 = 0 := h₈.1\n        have h₁₀ : j = 0 := h₈.2\n        have h₁₁ : |i| + |j| > 1 := h\n        have h₁₂ : i = -1 := by linarith\n        have h₁₃ : j = 0 := h₁₀\n        rw [h₁₂, h₁₃] at h₁₁\n        norm_num [abs_of_nonneg, abs_of_nonpos] at h₁₁\n        <;> linarith\n      simp_all [Bool.toNat]\n      <;> aesop\n    have h₅ : (cell 137 0 (i - 1) j).toNat = 0 := by\n      have h₆ : cell 137 0 (i - 1) j = false := by\n        by_contra h₇\n        have h₈ : cell 137 0 (i - 1) j = true := by\n          simp_all [cell]\n          <;> aesop\n        have h₉ : i - 1 = 0 ∧ j = 0 := by\n          simp_all [cell]\n          <;> aesop\n        have h₁₀ : i - 1 = 0 := h₉.1\n        have h₁₁ : j = 0 := h₉.2\n        have h₁₂ : |i| + |j| > 1 := h\n        have h₁₃ : i = 1 := by linarith\n        have h₁₄ : j = 0 := h₁₁\n        rw [h₁₃, h₁₄] at h₁₂\n        norm_num [abs_of_nonneg, abs_of_nonpos] at h₁₂\n        <;> linarith\n      simp_all [Bool.toNat]\n      <;> aesop\n    have h₆ : (cell 137 0 i (j + 1)).toNat = 0 := by\n      have h₇ : cell 137 0 i (j + 1) = false := by\n        by_contra h₈\n        have h₉ : cell 137 0 i (j + 1) = true := by\n          simp_all [cell]\n          <;> aesop\n        have h₁₀ : i = 0 ∧ j + 1 = 0 := by\n          simp_all [cell]\n          <;> aesop\n        have h₁₁ : i = 0 := h₁₀.1\n        have h₁₂ : j + 1 = 0 := h₁₀.2\n        have h₁₃ : |i| + |j| > 1 := h\n        have h₁₄ : i = 0 := h₁₁\n        have h₁₅ : j = -1 := by linarith\n        rw [h₁₄, h₁₅] at h₁₃\n        norm_num [abs_of_nonneg, abs_of_nonpos] at h₁₃\n        <;> linarith\n      simp_all [Bool.toNat]\n      <;> aesop\n    have h₇ : (cell 137 0 i (j - 1)).toNat = 0 := by\n      have h₈ : cell 137 0 i (j - 1) = false := by\n        by_contra h₉\n        have h₁₀ : cell 137 0 i (j - 1) = true := by\n          simp_all [cell]\n          <;> aesop\n        have h₁₁ : i = 0 ∧ j - 1 = 0 := by\n          simp_all [cell]\n          <;> aesop\n        have h₁₂ : i = 0 := h₁₁.1\n        have h₁₃ : j - 1 = 0 := h₁₁.2\n        have h₁₄ : |i| + |j| > 1 := h\n        have h₁₅ : i = 0 := h₁₂\n        have h₁₆ : j = 1 := by linarith\n        rw [h₁₅, h₁₆] at h₁₄\n        norm_num [abs_of_nonneg, abs_of_nonpos] at h₁₄\n        <;> linarith\n      simp_all [Bool.toNat]\n      <;> aesop\n    have h₈ : (137 : ℕ).testBit ((cell 137 0 i j).toNat + 2 * ((cell 137 0 (i + 1) j).toNat + (cell 137 0 (i - 1) j).toNat + (cell 137 0 i (j + 1)).toNat + (cell 137 0 i (j - 1)).toNat)) = true := by\n      rw [h₃, h₄, h₅, h₆, h₇]\n      <;> norm_num [Nat.testBit_zero]\n      <;> aesop\n    simp_all [Bool.toNat]\n    <;> aesop\n  exact h₁"
+  },
+  "r2_l1_step": {
+   "statement": "theorem r2_l1_step (t i j : ℤ) (h : (t : ℤ) < |i| + |j|) :\n    (t : ℤ) < |i + 1| + |j| ∧ (t : ℤ) < |i - 1| + |j| ∧\n      (t : ℤ) < |i| + |j + 1| ∧ (t : ℤ) < |i| + |j - 1| := by\n  sorry",
+   "why": "one step away from the boundary, the distance inequality holds for all neighbours",
+   "round": 2,
+   "by": null,
+   "status": "failed"
+  },
+  "r2_abs_add_le": {
+   "statement": "theorem r2_abs_add_le (x y : ℤ) : |x + y| ≤ |x| + |y| := by\n  sorry",
+   "why": "triangle inequality for absolute values, used in distance comparisons",
+   "round": 2,
+   "by": "tactics",
+   "status": "proven",
+   "proof": "theorem r2_abs_add_le (x y : ℤ) : |x + y| ≤ |x| + |y| := by\n  first\n      | (decide; done)\n      | (decide +kernel; done)\n      | (omega; done)\n      | (norm_num [cell, a]; done)\n      | (simp [cell, a]; done)\n      | (norm_num [cell, a] <;> omega)\n      | (simp [cell, a] at * <;> omega)\n      | (grind [cell, a]; done)\n      | (aesop; done)\n      | (nlinarith; done)\n      | (positivity; done)"
+  },
+  "r2_parity_flip": {
+   "statement": "theorem r2_parity_flip (t : ℕ) : (t + 1) % 2 = 1 - (t % 2) := by\n  sorry",
+   "why": "parity of t+1 flips from parity of t",
+   "round": 2,
+   "by": "tactics",
+   "status": "proven",
+   "proof": "theorem r2_parity_flip (t : ℕ) : (t + 1) % 2 = 1 - (t % 2) := by\n  first\n      | (decide; done)\n      | (decide +kernel; done)\n      | (omega; done)\n      | (norm_num [cell, a]; done)\n      | (simp [cell, a]; done)\n      | (norm_num [cell, a, Dioph.mod_dioph, Even.mod_even, Ordinal.mod_mod, legendreSym.mod] <;> omega)\n      | (simp [cell, a, Dioph.mod_dioph, Even.mod_even, Ordinal.mod_mod, legendreSym.mod] at * <;> omega)\n      | (grind [cell, a, Dioph.mod_dioph, Even.mod_even, Ordinal.mod_mod, legendreSym.mod]; done)\n      | (aesop; done)\n      | (nlinarith; done)\n      | (positivity; done)"
+  },
+  "r3_cell_origin_true": {
+   "statement": "theorem r3_cell_origin_true : cell 137 0 0 0 = true := by\n  sorry",
+   "why": "the origin is ON at time 0",
+   "round": 3,
+   "by": "tactics",
+   "status": "proven",
+   "proof": "theorem r3_cell_origin_true : cell 137 0 0 0 = true := by\n  first\n      | (decide; done)\n      | (decide +kernel; done)\n      | (omega; done)\n      | (norm_num [cell, a]; done)\n      | (simp [cell, a]; done)\n      | (norm_num [cell, a, Bool.decide_true, Bool.of_decide_true, Bool.decide_congr, Bool.decide_false] <;> omega)\n      | (simp [cell, a, Bool.decide_true, Bool.of_decide_true, Bool.decide_congr, Bool.decide_false] at * <;> omega)\n      | (grind [cell, a, Bool.decide_true, Bool.of_decide_true, Bool.decide_congr, Bool.decide_false]; done)\n      | (aesop; done)\n      | (nlinarith; done)\n      | (positivity; done)"
+  },
+  "r3_cell_origin_false": {
+   "statement": "theorem r3_cell_origin_false : cell 137 1 0 0 = false := by\n  sorry",
+   "why": "the origin is OFF at time 1",
+   "round": 3,
+   "by": "tactics",
+   "status": "proven",
+   "proof": "theorem r3_cell_origin_false : cell 137 1 0 0 = false := by\n  first\n      | (decide; done)\n      | (decide +kernel; done)\n      | (omega; done)\n      | (norm_num [cell, a]; done)\n      | (simp [cell, a]; done)\n      | (norm_num [cell, a, Bool.decide_false, Bool.decide_false_iff, Bool.of_decide_false, Bool.decide_congr] <;> omega)\n      | (simp [cell, a, Bool.decide_false, Bool.decide_false_iff, Bool.of_decide_false, Bool.decide_congr] at * <;> omega)\n      | (grind [cell, a, Bool.decide_false, Bool.decide_false_iff, Bool.of_decide_false, Bool.decide_congr]; done)\n      | (aesop; done)\n      | (nlinarith; done)\n      | (positivity; done)"
+  },
+  "r3_cell_origin_true_even": {
+   "statement": "theorem r3_cell_origin_true_even : cell 137 2 0 0 = true := by\n  sorry",
+   "why": "the origin is ON at time 2 (even time)",
+   "round": 3,
+   "by": "tactics",
+   "status": "proven",
+   "proof": "theorem r3_cell_origin_true_even : cell 137 2 0 0 = true := by\n  first\n      | (decide; done)\n      | (decide +kernel; done)\n      | (omega; done)\n      | (norm_num [cell, a]; done)\n      | (simp [cell, a]; done)\n      | (norm_num [cell, a, Bool.decide_true, Bool.of_decide_true, Bool.decide_congr, Bool.decide_false] <;> omega)\n      | (simp [cell, a, Bool.decide_true, Bool.of_decide_true, Bool.decide_congr, Bool.decide_false] at * <;> omega)\n      | (grind [cell, a, Bool.decide_true, Bool.of_decide_true, Bool.decide_congr, Bool.decide_false]; done)\n      | (aesop; done)\n      | (nlinarith; done)\n      | (positivity; done)"
+  },
+  "r3_cell_origin_false_odd": {
+   "statement": "theorem r3_cell_origin_false_odd : cell 137 3 0 0 = false := by\n  sorry",
+   "why": "the origin is OFF at time 3 (odd time)",
+   "round": 3,
+   "by": "tactics",
+   "status": "proven",
+   "proof": "theorem r3_cell_origin_false_odd : cell 137 3 0 0 = false := by\n  first\n      | (decide; done)\n      | (decide +kernel; done)\n      | (omega; done)\n      | (norm_num [cell, a]; done)\n      | (simp [cell, a]; done)\n      | (norm_num [cell, a, Bool.decide_false, Bool.decide_false_iff, Bool.of_decide_false, Bool.decide_congr] <;> omega)\n      | (simp [cell, a, Bool.decide_false, Bool.decide_false_iff, Bool.of_decide_false, Bool.decide_congr] at * <;> omega)\n      | (grind [cell, a, Bool.decide_false, Bool.decide_false_iff, Bool.of_decide_false, Bool.decide_congr]; done)\n      | (aesop; done)\n      | (nlinarith; done)\n      | (positivity; done)"
+  },
+  "r3_cell_origin_true_even2": {
+   "statement": "theorem r3_cell_origin_true_even2 : cell 137 4 0 0 = true := by\n  sorry",
+   "why": "the origin is ON at time 4 (even time)",
+   "round": 3,
+   "by": "tactics",
+   "status": "proven",
+   "proof": "theorem r3_cell_origin_true_even2 : cell 137 4 0 0 = true := by\n  first\n      | (decide; done)\n      | (decide +kernel; done)\n      | (omega; done)\n      | (norm_num [cell, a]; done)\n      | (simp [cell, a]; done)\n      | (norm_num [cell, a, Bool.decide_true, Bool.of_decide_true, Bool.decide_congr, Bool.decide_false] <;> omega)\n      | (simp [cell, a, Bool.decide_true, Bool.of_decide_true, Bool.decide_congr, Bool.decide_false] at * <;> omega)\n      | (grind [cell, a, Bool.decide_true, Bool.of_decide_true, Bool.decide_congr, Bool.decide_false]; done)\n      | (aesop; done)\n      | (nlinarith; done)\n      | (positivity; done)"
+  },
+  "r3_cell_origin_false_odd2": {
+   "statement": "theorem r3_cell_origin_false_odd2 : cell 137 5 0 0 = false := by\n  sorry",
+   "why": "the origin is OFF at time 5 (odd time)",
+   "round": 3,
+   "by": "tactics",
+   "status": "proven",
+   "proof": "theorem r3_cell_origin_false_odd2 : cell 137 5 0 0 = false := by\n  first\n      | (decide; done)\n      | (decide +kernel; done)\n      | (omega; done)\n      | (norm_num [cell, a]; done)\n      | (simp [cell, a]; done)\n      | (norm_num [cell, a, Bool.decide_false, Bool.decide_false_iff, Bool.of_decide_false, Bool.decide_congr] <;> omega)\n      | (simp [cell, a, Bool.decide_false, Bool.decide_false_iff, Bool.of_decide_false, Bool.decide_congr] at * <;> omega)\n      | (grind [cell, a, Bool.decide_false, Bool.decide_false_iff, Bool.of_decide_false, Bool.decide_congr]; done)\n      | (aesop; done)\n      | (nlinarith; done)\n      | (positivity; done)"
+  },
+  "r4_origin_parity": {
+   "statement": "theorem r4_origin_parity (t : ℕ) : cell 137 t 0 0 = decide (t % 2 = 0) := by\n  sorry",
+   "why": "the cell at the origin alternates with the parity of the time step",
+   "round": 4,
+   "by": null,
+   "status": "failed"
+  },
+  "r4_background_even": {
+   "statement": "theorem r4_background_even (t : ℕ) (i j : ℤ)\n    (h_even : t % 2 = 0) (h_out : (t : ℤ) < |i| + |j|) :\n    cell 137 t i j = false := by\n  sorry",
+   "why": "for even times the background outside the L1 ball is OFF",
+   "round": 4,
+   "by": null,
+   "status": "failed"
+  },
+  "r4_background_odd": {
+   "statement": "theorem r4_background_odd (t : ℕ) (i j : ℤ)\n    (h_odd : t % 2 = 1) (h_out : (t : ℤ) < |i| + |j|) :\n    cell 137 t i j = true := by\n  sorry",
+   "why": "for odd times the background outside the L1 ball is ON",
+   "round": 4,
+   "by": null,
+   "status": "failed"
+  },
+  "r4_norm_neighbour": {
+   "statement": "theorem r4_norm_neighbour (t : ℕ) (i j : ℤ)\n    (h : (t : ℤ) < |i| + |j|) :\n    (t : ℤ) < |i + 1| + |j| ∧\n    (t : ℤ) < |i - 1| + |j| ∧\n    (t : ℤ) < |i| + |j + 1| ∧\n    (t : ℤ) < |i| + |j - 1| := by\n  sorry",
+   "why": "the L1 norm inequalities for the four von Neumann neighbours",
+   "round": 4,
+   "by": null,
+   "status": "failed"
+  },
+  "r4_parity_flip_decide": {
+   "statement": "theorem r4_parity_flip_decide (t : ℕ) :\n    decide ((t + 1) % 2 = 1) = !decide (t % 2 = 1) := by\n  sorry",
+   "why": "the Boolean decide of the parity flips each step",
+   "round": 4,
+   "by": "tactics",
+   "status": "proven",
+   "proof": "theorem r4_parity_flip_decide (t : ℕ) :\n    decide ((t + 1) % 2 = 1) = !decide (t % 2 = 1) := by\n  first\n      | (decide; done)\n      | (decide +kernel; done)\n      | (omega; done)\n      | (norm_num [cell, a]; done)\n      | (simp [cell, a]; done)\n      | (norm_num [cell, a, ComputablePred.decide, PrimrecPred.decide, PrimrecRel.decide, Nat.bit_decide_mod_two_eq_one_shiftRight_one] <;> omega)\n      | (simp [cell, a, ComputablePred.decide, PrimrecPred.decide, PrimrecRel.decide, Nat.bit_decide_mod_two_eq_one_shiftRight_one] at * <;> omega)\n      | (grind [cell, a, ComputablePred.decide, PrimrecPred.decide, PrimrecRel.decide, Nat.bit_decide_mod_two_eq_one_shiftRight_one]; done)\n      | (aesop; done)\n      | (nlinarith; done)\n      | (positivity; done)"
+  },
+  "r4_cell_t1_boundary": {
+   "statement": "theorem r4_cell_t1_boundary (i j : ℤ) (h : |i| + |j| = 1) :\n    cell 137 1 i j = true := by\n  sorry",
+   "why": "all cells at L1 distance 1 from the origin are ON at time 1",
+   "round": 4,
+   "by": null,
+   "status": "failed"
+  }
+ },
+ "main": {
+  "status": "open",
+  "attempts": 8
+ },
+ "seconds": 15436.702659130096,
+ "rounds": [
+  {
+   "round": 1,
+   "proposed": 6,
+   "proven": 6
+  },
+  {
+   "round": 2,
+   "proposed": 5,
+   "proven": 4
+  },
+  {
+   "round": 3,
+   "proposed": 6,
+   "proven": 6
+  },
+  {
+   "round": 4,
+   "proposed": 6,
+   "proven": 1
+  }
+ ]
+}

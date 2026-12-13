@@ -1,0 +1,73 @@
+unsolved with no solution: 18
+== oeis-a062964 lvl 6 live 1 steps 6
+   A062964: Pi in hexadecimal.
+  S: Bailey and Crandall conjecture that the terms of this sequence, apart from the first, are given by the formula floor(16*(x(n) - floor(x(n)))), where x(n) is determined by the recurrence equation x(n) = 16*x(n-1) + (120*n^2 - 89*n + 16)/(512*n^4 - 1024*n^3 + 712*n^2 - 206*n + 21) with the initial con
+  L: theorem main : ∀ n : ℕ, 1 ≤ n → ⌊16 * Int.fract (x n)⌋ = a (n + 1)
+== oeis-a091984 lvl 6 live 0 steps 0
+   A091984: Number of steps required for initial p = 10^n to reach 1 in the recurrence p = floor(Li(p)).
+  S: The number of steps for the recurrence in this sequence stopping at 1 compares closely to the steps in the pi(n) recurrence stopping at 0. If we define Li(1) = 0 and allow that step then A(using Li seq#) - A(using pi seq#) = 1 for n <=13. So one may conjecture the steps in the Li method is always 1 
+  L: theorem main : ∀ n : ℕ, 0 < n → ∃ k : ℕ,     firstZero Nat.primeCounting (10 ^ n) k ∧ firstZero liStep (10 ^ n) (k + 1)
+== oeis-a177356 lvl 5 live 0 steps 6
+   A177356: a(n) is the index of the first 0 term in the rumor sequence with initial 0th term 1 and parameters b = 2 and n.
+  S: A rumor sequence (running modulus recurrence sequence) is defined as follows: fix integer parameters b > 1 and n > 0. Set z[0] = any integer, and, for k > 0, define z[k] to be the least nonnegative residue of b*z[k-1] modulo (k+n). The rumor sequence conjecture states that all such rumor sequences a
+  L: theorem main :     ∀ (b n z0 : ℕ), 1 < b → 0 < n → ∃ m : ℕ, rumorSeq b n z0 m = 0
+== oeis-a262922 lvl 5 live 0 steps 33
+   A262922: a(1)=1; for n>1, a(n) = a(n-1) + n + 2 if a(n-1) and n are coprime, otherwise a(n) = a(n-1)/gcd(a(n-1),n).
+  S: Quasi-periodic sequences exist only for R=0,1,2 or 3 in a(n) = a(n-1) + n + R. For R=0,1,2 all starting values give a quasi-periodic sequence. The respective loop is (1,x) for R=0, (1,x,2x,2) for R=1, (1,x,2x,x) or (x,2x) for R=2. For R=3 only some starting values converge to a 6-loop (4x+2,2x+1,3x+
+  L: theorem main :     ∀ R initial : ℕ, 4 ≤ R → 0 < initial → ¬ IsQuasiPeriodic (sequence R initial)
+== oeis-a269304 lvl 5 live 1 steps 16
+   A269304: a(n) = n + n/gpf(n) + 1, where gpf(n) is the greatest prime factor of n or 1 if n = 1.
+  S: It is conjectured that any two sequences generated with a(n)=a(n-1)+a(n-1)/gpf(a(n-1))+1 and any initial value >=1 will have a finite number of non-shared terms and an infinite number of shared terms after one initial shared term (see A270807). Example: For a(1)=314, the sequence generated is 314, 3
+  L: theorem main : ∀ a b : ℕ, 1 ≤ a → 1 ≤ b →     ∃ i j : ℕ, ∀ k : ℕ, (step^[i + k]) a = (step^[j + k]) b
+== oeis-a279141 lvl 6 live 0 steps 12
+   A279141: Binary representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-d
+  S: Conjectures from Chai Wah Wu, May 04 2024: a(n) = - a(n-1) + a(n-3) + a(n-4) + 100000000*a(n-8) + 100000000*a(n-9) - 100000000*a(n-11) - 100000000*a(n-12) for n > 15. G.f.: (-11100*x^15 - 1000*x^14 + 111000000*x^13 + 10000000*x^12 + 11100*x^9 + 1001000*x^8 + 1000000*x^7 + 1010000*x^6 + 10000*x^5 + 1
+  L: theorem main :     (∀ n : ℕ, 16 ≤ n → (a n : ℚ) = -a (n - 1) + a (n - 3) + a (n - 4) + 100000000 * a (n - 8) + 100000000 * a (n - 9) - 100000000 * a (n - 11) - 100000000 * a (n - 12)) ∧     (PowerSeries.mk (fun n => (a n : ℚ)) * (100000000 * X ^ 12 + 100000000 * X ^ 11 - 100000000 * X ^ 9 - 10000000
+== oeis-a279142 lvl 6 live 0 steps 4
+   A279142: Binary representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-
+  S: Conjectures from Chai Wah Wu, May 04 2024: a(n) = - 10*a(n-1) + 1000*a(n-3) + 10000*a(n-4) + a(n-8) + 10*a(n-9) - 1000*a(n-11) - 10000*a(n-12) for n > 15. G.f.: (-11100000000000*x^15 - 100000000000*x^14 + 11100000*x^13 + 100000*x^12 + 11100000*x^9 + 100100*x^8 + 10*x^7 + 101*x^6 + 10*x^5 + 101*x^4 +
+  L: theorem main :     (∀ n : ℕ, 16 ≤ n → (a n : ℚ) = -10 * a (n - 1) + 1000 * a (n - 3) + 10000 * a (n - 4) + a (n - 8) + 10 * a (n - 9) - 1000 * a (n - 11) - 10000 * a (n - 12)) ∧     (PowerSeries.mk (fun n => (a n : ℚ)) * (10000 * X ^ 12 + 1000 * X ^ 11 - 10 * X ^ 9 - X ^ 8 - 10000 * X ^ 4 - 1000 * X
+== oeis-a279143 lvl 6 live 0 steps 8
+   A279143: Decimal representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-
+  S: Conjectures from Chai Wah Wu, May 04 2024: a(n) = - a(n-1) + a(n-3) + a(n-4) + 256*a(n-8) + 256*a(n-9) - 256*a(n-11) - 256*a(n-12) for n > 15. G.f.: (-28*x^15 - 8*x^14 + 448*x^13 + 128*x^12 + 28*x^9 + 72*x^8 + 64*x^7 + 80*x^6 + 16*x^5 + 20*x^4 + 4*x^3 + 5*x^2 + x + 1)/(256*x^12 + 256*x^11 - 256*x^9 
+  L: theorem main :     (∀ n : ℕ, 16 ≤ n → (a n : ℚ) = -a (n - 1) + a (n - 3) + a (n - 4) + 256 * a (n - 8) + 256 * a (n - 9) - 256 * a (n - 11) - 256 * a (n - 12)) ∧     (PowerSeries.mk (fun n => (a n : ℚ)) * (256 * X ^ 12 + 256 * X ^ 11 - 256 * X ^ 9 - 256 * X ^ 8 - X ^ 4 - X ^ 3 + X + 1 : PowerSeries 
+== oeis-a279144 lvl 6 live 0 steps 31
+   A279144: Decimal representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two
+  S: Conjectures from Chai Wah Wu, May 04 2024: a(n) = - 2*a(n-1) + 8*a(n-3) + 16*a(n-4) + a(n-8) + 2*a(n-9) - 8*a(n-11) - 16*a(n-12) for n > 15. G.f.: (-14336*x^15 - 2048*x^14 + 224*x^13 + 32*x^12 + 224*x^9 + 36*x^8 + 2*x^7 + 5*x^6 + 2*x^5 + 5*x^4 + 2*x^3 + 5*x^2 + 2*x + 1)/(16*x^12 + 8*x^11 - 2*x^9 - x
+  L: theorem main :     (∀ n : ℕ, 16 ≤ n → (a n : ℚ) = -2 * a (n - 1) + 8 * a (n - 3) + 16 * a (n - 4) + a (n - 8) + 2 * a (n - 9) - 8 * a (n - 11) - 16 * a (n - 12)) ∧     (PowerSeries.mk (fun n => (a n : ℚ)) * (16 * X ^ 12 + 8 * X ^ 11 - 2 * X ^ 9 - X ^ 8 - 16 * X ^ 4 - 8 * X ^ 3 + 2 * X + 1 : PowerSer
+== oeis-a284024 lvl 6 live 0 steps 6
+   A284024: Binary representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-d
+  S: Conjectures from Chai Wah Wu, May 06 2024: a(n) = a(n-1) - a(n-2) + a(n-3) + 100000000*a(n-8) - 100000000*a(n-9) + 100000000*a(n-10) - 100000000*a(n-11) for n > 32. G.f.: (1000000000000*x^32 + 1010000000000*x^30 + 10000000000*x^28 + 101000000000*x^27 - 10000000000*x^26 + 99000000000*x^25 - 100010001
+  L: theorem main :     (∀ n : ℕ, 33 ≤ n → (a n : ℚ) = a (n - 1) - a (n - 2) + a (n - 3) + 100000000 * a (n - 8) - 100000000 * a (n - 9) + 100000000 * a (n - 10) - 100000000 * a (n - 11)) ∧     (PowerSeries.mk (fun n => (a n : ℚ)) * (100000000 * X ^ 11 - 100000000 * X ^ 10 + 100000000 * X ^ 9 - 100000000
+== oeis-a284025 lvl 6 live 0 steps 8
+   A284025: Binary representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-
+  S: Conjectures from Chai Wah Wu, May 06 2024: a(n) = 10*a(n-1) - 100*a(n-2) + 1000*a(n-3) + a(n-8) - 10*a(n-9) + 100*a(n-10) - 1000*a(n-11) for n > 32. G.f.: (100000000000000000000*x^32 + 101000000000000000000*x^30 + 1000000000000000000*x^28 + 1010000000000000000*x^27 - 10000000000000000*x^26 - 9900000
+  L: theorem main :     (∀ n : ℕ, 33 ≤ n → (a n : ℚ) = 10 * a (n - 1) - 100 * a (n - 2) + 1000 * a (n - 3) + a (n - 8) - 10 * a (n - 9) + 100 * a (n - 10) - 1000 * a (n - 11)) ∧     (PowerSeries.mk (fun n => (a n : ℚ)) * ((X - 1) * (X + 1) * (10 * X - 1) * (X ^ 2 + 1) * (100 * X ^ 2 + 1) * (X ^ 4 + 1) : 
+== oeis-a284026 lvl 6 live 0 steps 4
+   A284026: Decimal representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-
+  S: Conjectures from Chai Wah Wu, May 06 2024: a(n) = a(n-1) - a(n-2) + a(n-3) + 256*a(n-8) - 256*a(n-9) + 256*a(n-10) - 256*a(n-11) for n > 32. G.f.: (4096*x^32 + 5120*x^30 + 1024*x^28 + 2560*x^27 - 1024*x^26 + 1536*x^25 - 4368*x^24 - 2560*x^23 - 3348*x^22 - 2560*x^21 - 772*x^20 - 10*x^19 - 1020*x^18 +
+  L: theorem main :     (∀ n : ℕ, 33 ≤ n → (a n : ℚ) = a (n - 1) - a (n - 2) + a (n - 3) + 256 * a (n - 8) - 256 * a (n - 9) + 256 * a (n - 10) - 256 * a (n - 11)) ∧     (PowerSeries.mk (fun n => (a n : ℚ)) * (256 * X ^ 11 - 256 * X ^ 10 + 256 * X ^ 9 - 256 * X ^ 8 - X ^ 3 + X ^ 2 - X + 1 : PowerSeries ℚ
+== oeis-a284027 lvl 6 live 0 steps 17
+   A284027: Decimal representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two
+  S: Conjectures from Chai Wah Wu, May 06 2024: a(n) = 2*a(n-1) - 4*a(n-2) + 8*a(n-3) + a(n-8) - 2*a(n-9) + 4*a(n-10) - 8*a(n-11) for n > 32. G.f.: (1048576*x^32 + 1310720*x^30 + 262144*x^28 + 327680*x^27 - 65536*x^26 - 49152*x^25 - 1118208*x^24 - 20480*x^23 - 1324032*x^22 - 5120*x^21 - 259072*x^20 - 327
+  L: theorem main :     (∀ n : ℕ, 33 ≤ n → (a n : ℚ) = 2 * a (n - 1) - 4 * a (n - 2) + 8 * a (n - 3) + a (n - 8) - 2 * a (n - 9) + 4 * a (n - 10) - 8 * a (n - 11)) ∧     (PowerSeries.mk (fun n => (a n : ℚ)) * ((X - 1) * (X + 1) * (2 * X - 1) * (X ^ 2 + 1) * (4 * X ^ 2 + 1) * (X ^ 4 + 1) : PowerSeries ℚ) 
+== oeis-a307804 lvl 5 live 0 steps 0
+   A307804: Triangle T(n,k) read by rows: number of labeled 2-regular digraphs (multiple arcs and loops allowed) on n nodes
+  S: Conjectures from Mikhail Kurkov, Mar 22 2025: Recursion for the k-th column (independent of other columns): T(n,k) = (1/(n-k))*Sum{j=2..n-k+1} c(j-1)*binomial(n,j)*T(n-j+1,k) for 1 <= k < n with T(n,n) = 1 where b(n) = A123543(n), c(n) = n*b(n+1) - Sum{j=1..n-1} binomial(n+1,j+1)*b(n-j+1)*c(j) for n
+  L: theorem main :     (∀ (b : ℕ → ℚ) (hb : b 1 = 1),       (∀ n, table b n n = 1) ∧       (∀ n k, 0 < k → k < n → table b n k =         (∑ j∈Icc 2 (n-k+1), aux b (j-1)*(n.choose j:ℚ)*table b (n-j+1) k)/((n:ℚ)-k)) ∧       (∀ n k, table b (n+1) (k+1) = ∑ j∈Icc k n,         (j.choose k:ℚ)*inverseEuler b h
+== oeis-a351871 lvl 5 live 1 steps 8
+   A351871: a(1) = 1, a(2) = 2; a(n) = gcd(a(n-1), a(n-2)) + (a(n-1) + a(n-2))/gcd(a(n-1), a(n-2)).
+  S: From Robert Gerbicz, Sep 18 2022: Let a(1), a(2) be the first two (positive) integers, and for n>2 define a(n)=g+(a(n-1)+(a-2))/g, where g=gcd(a(n-1),a(n-2)). If a(1) and a(2) are odd then it is easy to see that all numbers in the sequence are odd. If a(1) or a(2) is even, then by induction out of e
+  L: theorem main :     ∀ x y : ℕ, 1 ≤ x → 1 ≤ y →       (Odd x ∧ Odd y → Filter.Tendsto (term x y) Filter.atTop Filter.atTop) ∧       (¬ (Odd x ∧ Odd y) → ∃ N P : ℕ, 0 < P ∧ ∀ n, N ≤ n → term x y (n + P) = term x y n)
+== oeis-a377027 lvl 5 live 0 steps 4
+   A377027: a(1) = 1. For n > 1, if a(n-1) is a novel term, a(n) = a(a(n-1)), and if a(n-1) seen k (>1) times (including a(
+  S: The clause requiring a(n) = 1 if k*a(n-1) >= n is necessary to ensure continuation of the sequence, since without it there would be occasions of a(m) = a(a(m)) where a(m) is not yet defined, see Example. This is conjectured to occur infinitely many times as the sequence extends, which then implies t
+  L: theorem main : ∀ a : ℕ → ℕ, IsA377027 a →     {n : ℕ | 2 ≤ n ∧ 2 ≤ count a (n - 1) (a (n - 1)) ∧         n ≤ count a (n - 1) (a (n - 1)) * a (n - 1)}.Infinite ∧       ∀ m : ℕ, 1 ≤ m → {n : ℕ | 1 ≤ n ∧ a n = m}.Infinite
+== oeis-a380494 lvl 5 live 0 steps 0
+   A380494: a(1) = 1. For n > 1 a(n) is the smallest positive integer not yet in the sequence which is divisible by A007953
+  S: For n > 1 a(n) is the smallest novel multiple of digsum(a(n-1)) + 1. The "+1" is intended to avoid an infinite number of consecutive multiples of 9, which would otherwise occur after a(13). The only way a(n) = prime p can occur is if A007953(a(n-1)) is the first occasion of p-1. Sequence is conjectu
+  L: theorem main :     Set.BijOn a {n : ℕ | 1 ≤ n} {m : ℕ | 1 ≤ m} ∧     (∀ i j : ℕ, 1 ≤ i → i < j → (a i).Prime → (a j).Prime → a i < a j)
+== oeis-a399492 lvl 5 live 0 steps 6
+   A399492: a(0) = 0, a(1) = 1; for n >= 2, a(n) = a(n-1) + 1 + c(n), where c(n) is the number of pairs 0 <= i < j < n with
+  S: Empirically, a(n)/n^(3/2) = 0.9536 at n = 9999 and 0.9597 at n = 79999. Conjecture: a(n) = O(n^(3/2)).
+  L: theorem main :     (fun n : ℕ => (a n : ℝ)) =O[atTop] (fun n : ℕ => (n : ℝ) ^ (3 / 2 : ℝ))
